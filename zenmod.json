@@ -12,9 +12,9 @@
     ],
     "createdAt": "2026-11-27",
     "updatedAt": "2026-11-27",
-    "style": "https://raw.githubusercontent.com/yuukinoe/zen-horizontal-tabs/main/chrome.css",
-    "readme": "https://raw.githubusercontent.com/yuukinoe/zen-horizontal-tabs/main/readme.md",
-    "preferences": "https://raw.githubusercontent.com/yuukinoe/zen-horizontal-tabs/main/preferences.json",
+    "style": "https://raw.githubusercontent.com/yuukinoe/zen-horizontal-tabs/master/chrome.css",
+    "readme": "https://raw.githubusercontent.com/yuukinoe/zen-horizontal-tabs/master/readme.md",
+    "preferences": "https://raw.githubusercontent.com/yuukinoe/zen-horizontal-tabs/master/preferences.json",
     "enabled": true
   }
 }
