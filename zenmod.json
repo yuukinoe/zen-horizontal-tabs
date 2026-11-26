@@ -1,0 +1,20 @@
+{
+  "b99b1f67-aabf-4776-a5d9-852a026efa0a": {
+    "id": "b99b1f67-aabf-4776-a5d9-852a026efa0a",
+    "name": "Horizontal Tabs (Safari style)",
+    "description": "Zen horizontall tabs.",
+    "homepage": "https://github.com/yuukinoe/zen-horizontal-tabs",
+    "author": "jukis",
+    "version": "0.1.0",
+    "tags": [
+      "tabs",
+      "layout"
+    ],
+    "createdAt": "2026-11-27",
+    "updatedAt": "2026-11-27",
+    "style": "https://raw.githubusercontent.com/yuukinoe/zen-horizontal-tabs/main/chrome.css",
+    "readme": "https://raw.githubusercontent.com/yuukinoe/zen-horizontal-tabs/main/readme.md",
+    "preferences": "https://raw.githubusercontent.com/yuukinoe/zen-horizontal-tabs/main/preferences.json",
+    "enabled": true
+  }
+}

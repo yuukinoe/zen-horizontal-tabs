@@ -1,0 +1,22 @@
+[
+  {
+    "property": "mod.horizontaltabs.enabled",
+    "label": "Safari style tabs",
+    "type": "checkbox",
+    "defaultValue": true
+  },
+  {
+    "property": "mod.horizontaltabs.height",
+    "label": "Tab bar height",
+    "type": "string",
+    "placeholder": "36px",
+    "defaultValue": "36px"
+  },
+  {
+    "property": "mod.horizontaltabs.tab_max_width",
+    "label": "Max tab width",
+    "type": "string",
+    "placeholder": "220px",
+    "defaultValue": "220px"
+  }
+]

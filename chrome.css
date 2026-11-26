@@ -1,0 +1,107 @@
+/* Horizontal Tabs (Safari style) for Zen Browser
+ *
+ * Normal mode  : URL bar on top, horizontal tab strip right below it, no sidebar.
+ * Compact mode : stock Zen behaviour. The top-left button (Zen's own compact-mode
+ *                toggle) hides the strip and the vertical sidebar slides in on hover.
+ *
+ * Requires Zen's default "Single Toolbar" layout (URL bar lives in the sidebar
+ * toolbox). Built against selectors from zen-browser/desktop source.
+ */
+
+@media (-moz-pref("mod.horizontaltabs.enabled")) {
+  :root[zen-single-toolbar="true"]:not([zen-compact-mode="true"]):not([customizing]):not([inDOMFullscreen="true"]) {
+    --hz-tabs-height: var(--mod-horizontaltabs-height, 36px);
+    --hz-tab-max: var(--mod-horizontaltabs-tab_max_width, 220px);
+
+    /* Window becomes a column: toolbox on top, page below */
+    & #zen-main-app-wrapper {
+      flex-direction: column !important;
+    }
+
+    /* The old sidebar becomes a full-width top bar: [button][url bar] / [tabs] */
+    & #navigator-toolbox {
+      display: grid !important;
+      grid-template-columns: auto 1fr;
+      grid-auto-rows: auto;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      height: auto !important;
+      flex: none !important;
+      padding-bottom: 0 !important;
+
+      & > #zen-sidebar-top-buttons {
+        grid-column: 1;
+        grid-row: 1;
+        width: auto !important;
+        align-self: center;
+      }
+
+      & > #nav-bar {
+        grid-column: 2;
+        grid-row: 1;
+        min-width: 0;
+      }
+
+      & > #titlebar {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        height: var(--hz-tabs-height) !important;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      /* Sidebar-only furniture */
+      & > #zen-sidebar-splitter,
+      & #zen-sidebar-foot-buttons,
+      & #zen-essentials,
+      & .zen-essentials-container,
+      & #zen-current-workspace-indicator-container,
+      & #vertical-pinned-tabs-splitter,
+      & .zen-workspace-empty-space,
+      & .zen-workspace-scroll-to-tab {
+        display: none !important;
+      }
+    }
+
+    /* Tab strip: everything inside the titlebar flows left to right */
+    & #titlebar,
+    & #TabsToolbar,
+    & #TabsToolbar-customization-target,
+    & #tabbrowser-tabs,
+    & #tabbrowser-arrowscrollbox,
+    & #zen-tabs-wrapper,
+    & .zen-workspace-pinned-tabs-section,
+    & .zen-workspace-tabs-section {
+      flex-direction: row !important;
+      align-items: center;
+      height: 100% !important;
+      min-height: 0;
+    }
+
+    & #tabbrowser-tabs,
+    & #tabbrowser-arrowscrollbox,
+    & #zen-tabs-wrapper {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+    }
+
+    & #tabbrowser-tabs .tabbrowser-tab {
+      flex: 1 1 0;
+      width: auto !important;
+      min-width: 90px;
+      max-width: var(--hz-tab-max);
+      height: calc(var(--hz-tabs-height) - 8px) !important;
+      margin-block: 0 !important;
+    }
+
+    & #vertical-tabs-newtab-button {
+      flex: none;
+      width: auto !important;
+      margin: 0 4px !important;
+    }
+  }
+}
